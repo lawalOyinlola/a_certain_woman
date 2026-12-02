@@ -72,6 +72,8 @@ const nextConfig: NextConfig = {
     // multiplies the quality by 0.625 for AVIF, so 75 becomes 47 and even 100
     // only reaches 63, which smears hair, faces and fabric at gallery size.
     // With one quality listed, every <Image> uses it.
+    // The source files must not be AVIF: Vercel passes those through at full
+    // size instead of resizing them.
     formats: ["image/webp"],
     qualities: [90],
   },
