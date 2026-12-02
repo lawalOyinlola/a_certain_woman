@@ -41,8 +41,10 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
         onNavigate((index - 1 + total) % total);
       }
     };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    // Capture phase: the Dialog popup stops arrow keys from bubbling, so a
+    // normal document listener never hears them.
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
   }, [index, total, onNavigate]);
 
   // Pause video when navigating away
@@ -139,7 +141,7 @@ export function Lightbox({ items, index, onClose, onNavigate }: LightboxProps) {
                         fill
                         className="object-contain"
                         sizes="100vw"
-                        priority
+                        preload
                       />
                     </div>
                   )}
