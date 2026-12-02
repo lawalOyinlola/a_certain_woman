@@ -133,6 +133,19 @@ export function ApplyAction({
   );
 }
 
+/** Shows its children only while applications are open. */
+export function WhileOpen({
+  serverNow,
+  override,
+  children,
+}: {
+  serverNow: number;
+  override?: string;
+  children: React.ReactNode;
+}) {
+  return useApplicationStatus(serverNow, override) === "open" ? children : null;
+}
+
 /* ───────────── The journey, as a dated slip ───────────── */
 
 const GROUPS = ["Applications", "The circle"] as const;
