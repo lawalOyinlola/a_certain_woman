@@ -1,3 +1,4 @@
+import { networkInterfaces } from "node:os";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
@@ -32,6 +33,21 @@ const csp = [
   "upgrade-insecure-requests",
 ].join("; ");
 
+/**
+ * This machine's own addresses, so `next dev` also works when the site is
+ * opened by IP, for example from a phone on the same Wi-Fi. Next.js allows only
+ * localhost by default: any other address gets the HTML but never hydrates,
+ * so photos show and nothing responds to a click. Read at startup because the
+ * address changes between networks. Development only.
+ */
+function devOrigins(): string[] {
+  const own = Object.values(networkInterfaces())
+    .flatMap((addresses) => addresses ?? [])
+    .filter((address) => address.family === "IPv4")
+    .map((address) => address.address);
+  return [...new Set(["127.0.0.1", ...own])];
+}
+
 const securityHeaders = [
   { key: "Content-Security-Policy-Report-Only", value: csp },
   // Older browsers ignore frame-ancestors; this covers them.
@@ -47,13 +63,17 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // No "x-powered-by: Next.js" banner.
   poweredByHeader: false,
+  ...(isDev ? { allowedDevOrigins: devOrigins() } : {}),
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   images: {
-    // Prefer AVIF (~20% smaller than WebP) with WebP/source fallback.
-    // Targets the Lighthouse "Improve image delivery" insight.
-    formats: ["image/avif", "image/webp"],
+    // Photographs are served as WebP at 90. AVIF is smaller, but Next.js
+    // multiplies the quality by 0.625 for AVIF, so 75 becomes 47 and even 100
+    // only reaches 63, which smears hair, faces and fabric at gallery size.
+    // With one quality listed, every <Image> uses it.
+    formats: ["image/webp"],
+    qualities: [90],
   },
   async redirects() {
     return [

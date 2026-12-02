@@ -16,22 +16,9 @@ minimumReleaseAge: 20160
 # Each one fixes an advisory reported by `pnpm audit` that has no patched
 # release old enough yet. Remove an entry once its version is 14 days old.
 minimumReleaseAgeExclude:
-  # GHSA-2464-fhr4-w9xw, GHSA-673q-mjm6-r5xr (critical RCE), GHSA-p3m5-59mp-jv5r
-  - next@16.4.2
-  - "@next/env@16.4.2"
-  - "@next/swc-darwin-arm64@16.4.2"
-  - "@next/swc-darwin-x64@16.4.2"
-  - "@next/swc-linux-x64-gnu@16.4.2"
-  - "@next/swc-linux-x64-musl@16.4.2"
-  - "@next/swc-linux-arm64-gnu@16.4.2"
-  - "@next/swc-linux-arm64-musl@16.4.2"
-  - "@next/swc-win32-x64-msvc@16.4.2"
-  - "@next/swc-win32-arm64-msvc@16.4.2"
-  # Three moderate nodemailer address-parser advisories (fixed in 10.1.4). The
-  # contact form passes the visitor's email as replyTo. Remove on 2026-11-01.
-  - nodemailer@10.1.4
-  # GHSA-mrhx-c7xc-m3w5 (memory exhaustion); zod validates API input.
-  - zod@4.6.6
+  # GHSA-ghv9-86vm-4v8m (critical, Windows only), under eslint. Remove on
+  # 2026-12-13.
+  - cross-spawn@7.1.0
 
 # Force patched versions of vulnerable transitive dependencies. All of them
 # sit under dev tooling (eslint, eslint-config-next, tailwind); none ship to
@@ -43,7 +30,8 @@ overrides:
   "browserslist@<4.28.7": ^4.28.7
   "baseline-browser-mapping@<2.11.0": ^2.11.0
   "source-map-js@<1.2.2": ^1.2.2
-  # GHSA-g3hv-75wg-m249 (moderate). Fixed only in minimatch 11, under
+  # GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw (high), GHSA-c859-jr93-m5j4 and
+  # GHSA-hqmv-qgp3-jx75. Fixed only in minimatch 11.0.8 and later, under
   # @typescript-eslint/typescript-estree (eslint). Drop once typescript-eslint
   # depends on minimatch 11 itself.
-  "minimatch@>=7.0.0 <11.0.1": ^11.0.1
+  "minimatch@>=7.0.0 <11.0.8": ^11.0.8
