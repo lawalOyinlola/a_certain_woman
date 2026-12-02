@@ -214,7 +214,7 @@ export default function BecomingHerPage() {
           <Reveal batch stagger={0.08} className="acw-bh-grid">
             <div data-reveal className="acw-bh-intro-photo">
               <Photo
-                src="/media/ACW_launch/KCS_3750.avif"
+                src="/media/ACW_launch/KCS_3750.jpg"
                 alt="A young woman in a white T-shirt reads from a card into a microphone, beside a column of white flowers."
                 caption="Our launch in Freetown, February 2026."
                 ratio="aspect-[4/5]"
@@ -281,7 +281,7 @@ export default function BecomingHerPage() {
           <div className="acw-bh-frame">
             <div className="acw-bh-frame-inner" data-bh-parallax={5}>
               <Image
-                src="/media/ACW_launch/KCS_3738.avif"
+                src="/media/ACW_launch/KCS_3738.jpg"
                 alt="A teenage girl with braided hair, in a red A Certain Woman T-shirt, listens from a table set with white flowers."
                 fill
                 sizes="100vw"

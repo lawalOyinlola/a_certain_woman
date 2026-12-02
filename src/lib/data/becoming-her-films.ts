@@ -3,7 +3,7 @@
  * /becoming-her that it answers, instead of together in one gallery.
  *
  * Every film has three files in public/media/becoming_her/: <id>.mp4,
- * <id>.avif (the still) and <id>.vtt (captions). The stills leave out the
+ * <id>.jpg (the still) and <id>.vtt (captions). The stills leave out the
  * title band at the bottom of the recordings.
  */
 export type FilmId = "heart" | "learn" | "team" | "families" | "apply";
@@ -52,7 +52,7 @@ export const FILMS: Record<FilmId, Film> = {
 
 const base = (id: FilmId) => `/media/becoming_her/${id}`;
 export const filmSrc = (id: FilmId) => `${base(id)}.mp4`;
-export const filmStill = (id: FilmId) => `${base(id)}.avif`;
+export const filmStill = (id: FilmId) => `${base(id)}.jpg`;
 export const filmCaptions = (id: FilmId) => `${base(id)}.vtt`;
 
 /** 79 → "1 minute 19 seconds", for screen readers. */

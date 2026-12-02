@@ -75,7 +75,7 @@ export default function FounderPage() {
               className="mx-auto mb-14 w-fit border border-border bg-cream-2 p-4"
             >
               <Image
-                src="/assets/namaari_founder.avif"
+                src="/assets/namaari_founder.jpg"
                 alt="Namaari Inanna Kargbo, Founder of A Certain Woman"
                 width={420}
                 height={520}
