@@ -7,14 +7,20 @@ import { Reveal } from "@/components/site/reveal";
 import { CrownCircle } from "@/components/site/crown-circle";
 import { ArrowRight } from "@/components/site/icons";
 import { Button } from "@/components/ui/button";
-import { contact, contactHref, mailtoHref } from "@/config/site";
+import { contact, contactHref, mailtoHref, siteUrl } from "@/config/site";
 import {
   BECOMING_HER,
   THEMES,
   applicationsOverride,
-  dayMonth,
 } from "@/lib/data/becoming-her";
-import { ApplyAction, JourneyHeadline, JourneySlip } from "@/components/becoming-her/live";
+import {
+  ApplyAction,
+  JourneyHeadline,
+  JourneySlip,
+  WhileOpen,
+} from "@/components/becoming-her/live";
+import { Film } from "@/components/becoming-her/film";
+import { FILMS, filmSrc, filmStill } from "@/lib/data/becoming-her-films";
 import { BecomingHerMotion } from "./motion";
 
 // Hourly, so a cached page is never more than an hour behind the dates. The
@@ -43,23 +49,27 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Who can apply?",
-    a: "Girls and young women aged 14 to 21 in Freetown who are willing to learn, take part respectfully and keep to the schedule. No school nomination is needed. There are twenty places, so applying does not guarantee one.",
+    a: "Girls and young women aged 14 to 21 in Freetown. No school nomination is needed. There are twenty places, so applying does not guarantee one.",
   },
   {
     q: "Does it cost anything?",
-    a: "No. There is no fee to apply or to take part. Attendance arrangements, and any practical support we can offer, are shared before enrolment.",
+    a: "No. It is free to apply and free to take part.",
   },
   {
     q: "Who gives consent?",
-    a: "Participants aged 14 to 17 need a parent or guardian's consent alongside their own agreement. Participants aged 18 to 21 consent for themselves.",
+    a: "Under 18, a parent or guardian consents alongside the participant. From 18, she consents for herself.",
   },
   {
     q: "What will families be told?",
-    a: "Before enrolment we share the confirmed session schedule, the venue, how we will communicate, and how a participant or family can raise a concern.",
+    a: "Before enrolment: the session schedule, the venue, how we will communicate, and how to raise a concern.",
   },
   {
     q: "Is this counselling?",
-    a: "No. BecomingHER offers mentorship and learning. It does not replace professional counselling or specialist care.",
+    a: "No. It is mentorship and learning. It does not replace professional counselling or specialist care.",
+  },
+  {
+    q: "What should she have ready?",
+    a: "Her date of birth and area, a phone number that is safe for us to use, and short answers about why she wants to join and what she hopes to learn. Under 18, also a parent or guardian's name and number.",
   },
 ];
 
@@ -73,28 +83,26 @@ const faqLd = {
   })),
 };
 
+const filmsLd = {
+  "@context": "https://schema.org",
+  "@graph": Object.values(FILMS).map((f) => ({
+    "@type": "VideoObject",
+    name: `${f.title} | BecomingHER`,
+    description: f.body,
+    thumbnailUrl: `${siteUrl}${filmStill(f.id)}`,
+    contentUrl: `${siteUrl}${filmSrc(f.id)}`,
+    uploadDate: "2026-12-02",
+    duration: `PT${Math.floor(f.seconds / 60)}M${f.seconds % 60}S`,
+  })),
+};
+
 const PARTNER_HREF = contactHref({
   reason: "Partner / Sponsor",
   prefill:
     "I would like to support BecomingHER: The Crown Circle by sharing the opportunity, sponsoring, or giving in-kind support.",
 });
 
-const PREPARE = [
-  "Your date of birth and the area you live in",
-  "A phone number that is safe for us to use",
-  "If you are under 18, your parent or guardian's name and number",
-  "Two short answers in your own words: why you want to join, and what you hope to learn",
-  "Whether you can come on every date",
-];
-
-const CAPTIONS = {
-  launch: "Healed & Held, the launch of A Certain Woman, Freetown, February 2026.",
-  crownTable: "The Crown Table Spotlight Breakfast, March 2026.",
-  faithFlowers: "Faith & Flowers, a wellness brunch, April 2026.",
-};
-
-const BELIEF =
-  "A young woman does not have to prove her worth before she deserves care, respect and room to grow. She does not need every answer, or the loudest voice in the room.";
+const BELIEF = "She does not need every answer, or the loudest voice in the room.";
 
 /**
  * The time this render happened, to the minute (the browser clock in
@@ -148,6 +156,10 @@ export default function BecomingHerPage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(filmsLd) }}
+        />
 
         {/* ───────── Hero: the name, set large ───────── */}
         <section className="acw-bh-hero">
@@ -176,43 +188,47 @@ export default function BecomingHerPage() {
                 Her worth is already hers. Her journey is <em>becoming.</em>
               </p>
               <p className="acw-bh-hero-facts">
-                Twenty places for girls and young women aged 14–21 in Freetown,
-                January to March 2027. Free to apply, free to take part.
+                Free for twenty girls and young women aged 14–21. Freetown,
+                January to March 2027.
               </p>
             </div>
             <ApplyAction serverNow={serverNow} override={override} withNote />
           </div>
         </section>
 
+        {/* ───────── The founder, and nothing else on the screen ───────── */}
+        <section className="acw-bh-heart" aria-label={FILMS.heart.title}>
+          <Reveal batch>
+            <div data-reveal>
+              <Film
+                film={FILMS.heart}
+                sizes="(min-width: 768px) 960px, 100vw"
+                className="acw-bh-film--aside"
+              />
+            </div>
+          </Reveal>
+        </section>
+
         {/* ───────── What it is ───────── */}
         <section id="about" className="acw-bh-intro">
-          <Reveal batch stagger={0.08} className="acw-bh-intro-grid">
-            <h2 data-reveal className="acw-page-h2 acw-bh-intro-title">
-              A circle for
-              <br />
-              her <em>becoming.</em>
-            </h2>
-            <div data-reveal className="acw-bh-intro-copy">
-              <p>
-                BecomingHER is a faith-based mentorship programme from A Certain
-                Woman. Over six Saturdays, twenty girls and young women explore
-                who they are, practise using their voices, and turn what they
-                learn into a project for their community.
-              </p>
-              <p>
-                Growing up brings questions about identity, belonging,
-                relationships and the future. Here she can ask them out loud,
-                with women who have asked them too.
-              </p>
-            </div>
+          <Reveal batch stagger={0.08} className="acw-bh-grid">
             <div data-reveal className="acw-bh-intro-photo">
               <Photo
-                src="/media/ACW_launch/KCS_3535.avif"
-                alt="Two girls in purple A Certain Woman T-shirts sit at a table set with white flowers; the younger one hugs a blue plush toy and looks off to the side."
-                caption={CAPTIONS.launch}
+                src="/media/ACW_launch/KCS_3750.avif"
+                alt="A young woman in a white T-shirt reads from a card into a microphone, beside a column of white flowers."
+                caption="Our launch in Freetown, February 2026."
                 ratio="aspect-[4/5]"
-                sizes="(min-width: 960px) 36vw, 100vw"
+                sizes="(min-width: 768px) 40vw, 100vw"
               />
+            </div>
+            <div data-reveal className="acw-bh-intro-copy">
+              <h2 className="acw-page-h2">
+                A circle for her <em>becoming.</em>
+              </h2>
+              <p>
+                Six Saturdays to explore who she is, use her voice and shape a
+                project for her community. Grounded in faith.
+              </p>
             </div>
           </Reveal>
         </section>
@@ -242,62 +258,61 @@ export default function BecomingHerPage() {
 
         {/* ───────── What she will explore ───────── */}
         <section id="explore" className="acw-bh-themes">
-          <div className="acw-bh-wrap acw-bh-themes-grid">
-            <Reveal className="acw-bh-themes-side">
-              <h2 data-reveal className="acw-page-h2">
-                Six Saturdays,
-                <br />
-                six <em>conversations.</em>
-              </h2>
-              <p data-reveal className="acw-bh-project">
-                Each participant also shapes a <em>Becoming Project</em>, a small
-                mentored piece of work that puts her learning into action where
-                she lives.
-              </p>
-            </Reveal>
+          <Reveal batch stagger={0.06} className="acw-bh-grid">
+            <h2 data-reveal className="acw-page-h2 acw-bh-themes-title">
+              Six Saturdays, <br className="md:hidden" />
+              six <em>conversations.</em>
+            </h2>
+            <div data-reveal className="acw-bh-themes-film">
+              <Film film={FILMS.learn} sizes="(min-width: 768px) 50vw, 100vw" />
+            </div>
             <ul className="acw-bh-theme-list">
               {THEMES.map((t) => (
-                <li key={t.title}>
-                  <span className="acw-bh-theme-title">{t.title}</span>
-                  <span className="acw-bh-theme-body">{t.body}</span>
+                <li key={t.title} data-reveal>
+                  {t.title}
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </section>
 
-        <section
-          className="acw-bh-diptych"
-          aria-label="Photographs from A Certain Woman gatherings"
-        >
-          <Photo
-            className="acw-bh-diptych-wide"
-            src="/media/Crown_Table/KCS_2289.avif"
-            alt="A smiling girl holding a single rose stands between three women in bright prints in front of a floral backdrop."
-            caption={CAPTIONS.crownTable}
-            ratio="aspect-[4/3]"
-            sizes="(min-width: 960px) 60vw, 100vw"
-            drift={5}
-          />
-          <Photo
-            className="acw-bh-diptych-tall"
-            src="/media/ACW_launch/KCS_3661.avif"
-            alt="A woman in a purple A Certain Woman cap and T-shirt sits with her arm around a little girl in a pink sun hat."
-            caption={CAPTIONS.launch}
-            ratio="aspect-[2/3]"
-            sizes="(min-width: 960px) 32vw, 100vw"
-            drift={9}
-          />
+        {/* ───────── One photograph, edge to edge ───────── */}
+        <figure className="acw-bh-wide">
+          <div className="acw-bh-frame">
+            <div className="acw-bh-frame-inner" data-bh-parallax={5}>
+              <Image
+                src="/media/ACW_launch/KCS_3738.avif"
+                alt="A teenage girl with braided hair, in a red A Certain Woman T-shirt, listens from a table set with white flowers."
+                fill
+                sizes="100vw"
+              />
+            </div>
+          </div>
+        </figure>
+
+        {/* ───────── Who will be in the room with her ───────── */}
+        <section id="team" className="acw-bh-team">
+          <Reveal batch stagger={0.1}>
+            <h2 data-reveal className="acw-page-h2">
+              Who walks <em>with her.</em>
+            </h2>
+            <p data-reveal>Seven people, one of them our safeguarding lead.</p>
+            <div data-reveal className="acw-bh-team-film">
+              <Film
+                film={FILMS.team}
+                sizes="(min-width: 1024px) 960px, 100vw"
+                caption={false}
+              />
+            </div>
+          </Reveal>
         </section>
 
         {/* ───────── The journey, worked out from today's date ───────── */}
         <section id="journey" className="acw-bh-journey">
-          <Reveal batch stagger={0.1} className="acw-bh-journey-grid">
+          <Reveal batch stagger={0.1} className="acw-bh-grid">
             <div data-reveal className="acw-bh-journey-copy">
               <h2 className="acw-page-h2">
-                Where the circle
-                <br />
-                is <em>today.</em>
+                Where the circle is <em>today.</em>
               </h2>
               <JourneyHeadline serverNow={serverNow} />
               <ApplyAction
@@ -305,49 +320,46 @@ export default function BecomingHerPage() {
                 override={override}
                 className="acw-bh-journey-action"
               />
-              <Photo
-                className="acw-bh-journey-photo"
-                src="/media/Faith_and_Flowers/KCS_9842.avif"
-                alt="Six women in dresses and colourful prints stand side by side, smiling, in front of a wall of pink and white flowers."
-                caption={CAPTIONS.faithFlowers}
-                ratio="aspect-[3/2]"
-                sizes="(min-width: 960px) 40vw, 100vw"
-              />
             </div>
-            <div data-reveal>
+            <div data-reveal className="acw-bh-journey-slip">
               <JourneySlip serverNow={serverNow} />
             </div>
           </Reveal>
         </section>
 
-        {/* ───────── Questions, every answer open ───────── */}
+        {/* ───────── Families: the film, and answers on request ───────── */}
         <section id="families" className="acw-bh-faq">
-          <Reveal batch stagger={0.06} className="acw-bh-wrap">
-            <h2 data-reveal className="acw-bh-faq-heading">
-              Questions from families.
-            </h2>
-            <dl className="acw-bh-faq-table">
+          <Reveal batch stagger={0.06} className="acw-bh-grid">
+            <div data-reveal className="acw-bh-faq-film">
+              <Film film={FILMS.families} sizes="(min-width: 768px) 50vw, 100vw" />
+            </div>
+            <div data-reveal className="acw-bh-faq-list">
+              <h2 className="sr-only">Questions from families</h2>
               {FAQS.map((f) => (
-                <div key={f.q} data-reveal className="acw-bh-faq-row">
-                  <dt>{f.q}</dt>
-                  <dd>{f.a}</dd>
-                </div>
+                <details key={f.q} name="bh-faq">
+                  <summary>
+                    {f.q}
+                    <svg viewBox="0 0 20 20" aria-hidden>
+                      <path d="M10 3v14M3 10h14" />
+                    </svg>
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
               ))}
-            </dl>
+            </div>
           </Reveal>
         </section>
 
         {/* ───────── How to apply (the form itself is on /contact) ───────── */}
         <section id="apply" className="acw-bh-apply">
-          <div className="acw-bh-apply-grid">
+          <div className="acw-bh-grid">
             <div className="acw-bh-apply-copy">
               <h2>
                 How to <em>apply.</em>
               </h2>
               <p>
-                One application, about ten minutes, one question at a time. It
-                opens on {dayMonth(BECOMING_HER.applicationsOpen)} and closes on{" "}
-                {dayMonth(BECOMING_HER.applicationsClose)}.
+                About ten minutes. Honest words matter more than polished
+                English.
               </p>
               <ApplyAction
                 serverNow={serverNow}
@@ -356,34 +368,13 @@ export default function BecomingHerPage() {
                 className="acw-bh-guide-action"
               />
             </div>
-            <div className="acw-bh-guide">
-              <ol className="acw-bh-guide-steps">
-                <li>
-                  <h3>Read about the programme</h3>
-                  <p>Read this page, and share it with your family.</p>
-                </li>
-                <li>
-                  <h3>Fill in the form</h3>
-                  <p>
-                    Take your time. Your own honest words matter more than
-                    polished English.
-                  </p>
-                </li>
-                <li>
-                  <h3>Ask if you need help</h3>
-                  <p>
-                    A paper application or private help is available. The
-                    team&rsquo;s email is just below.
-                  </p>
-                </li>
-              </ol>
-              <h3 className="acw-bh-guide-ready">Have these ready</h3>
-              <ul className="acw-flow-prepare">
-                {PREPARE.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
+            <WhileOpen serverNow={serverNow} override={override}>
+              <Film
+                film={FILMS.apply}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="acw-bh-apply-film"
+              />
+            </WhileOpen>
           </div>
         </section>
 
@@ -393,8 +384,7 @@ export default function BecomingHerPage() {
             <div>
               <p className="acw-bh-contact-big">Need a hand?</p>
               <p className="acw-bh-contact-small">
-                For a paper form, help with the questions, or a private
-                conversation, write to{" "}
+                For a paper form or a private conversation, write to{" "}
                 <a href={mailtoHref}>{contact.email}</a>.
               </p>
             </div>
@@ -406,9 +396,7 @@ export default function BecomingHerPage() {
             <div>
               <p className="acw-bh-contact-big">Help make it possible.</p>
               <p className="acw-bh-contact-small">
-                Schools, organisations and sponsors can share the opportunity
-                or support delivery, and keep the pilot free for every
-                participant.
+                Share it, sponsor it, or support delivery.
               </p>
             </div>
             <Button asChild variant="editorial" size="pill" className="acw-bh-press">
