@@ -166,7 +166,7 @@ There's no CMS. Events and programs are plain TypeScript data in `src/lib/data/`
 
 Photos appear in a shuffled order, and the shuffle is seeded in both places it happens, so the server and the browser agree and nothing jumps after the page loads. Each event gallery uses a seed taken from the event id, which keeps it stable across builds: someone coming back finds the gallery the way they left it. The `/gallery` page mixes every event together with a seed taken from the time on the server, and because the page sits behind `revalidate = 3600`, the mix changes at most once an hour.
 
-Photographs are resampled to at most 2560px on the long edge and saved as AVIF at quality 85 with full colour detail (4:4:4) before they're committed. Next.js resizes those masters and sends visitors WebP at quality 90. It does not send AVIF, because its AVIF output is too soft for faces and fabric (the comment in `next.config.ts` has the numbers). The camera originals are 6000×4000 and about 25 times larger than anything the site serves. Films are re-encoded when the source is far above what the player needs.
+Photographs are resampled to at most 2560px on the long edge and saved as JPEG with full colour detail (4:4:4) where the camera file has it. They must be JPEG, PNG or WebP. Vercel does not resize an AVIF source: it sends the whole file to every screen, which made the first gallery screen 15 MB. Next.js resizes the masters and sends visitors WebP at quality 90 (the comment in `next.config.ts` explains why it does not send AVIF). The camera originals are 6000×4000 and about 25 times larger than anything the site serves. Films are re-encoded when the source is far above what the player needs.
 
 ## Design system
 
