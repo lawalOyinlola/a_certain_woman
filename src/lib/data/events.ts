@@ -65,7 +65,7 @@ const launchPhotos = [
   "KCS_3756",
   "KCS_3760",
   "KCS_3774",
-].map((n) => `/media/ACW_launch/${n}.jpg`);
+].map((n) => `/media/ACW_launch/${n}.avif`);
 
 const crownTablePhotos = [
   "KCS_2021",
@@ -98,7 +98,7 @@ const crownTablePhotos = [
   "KCS_2378",
   "KCS_2443",
   "KCS_3455",
-].map((n) => `/media/Crown_Table/${n}.jpg`);
+].map((n) => `/media/Crown_Table/${n}.avif`);
 
 const faithFlowersPhotos = [
   "KCS_9594",
@@ -137,7 +137,52 @@ const faithFlowersPhotos = [
   "KCS_9791",
   "KCS_9794",
   "KCS_9842",
-].map((n) => `/media/Faith_and_Flowers/${n}.jpg`);
+].map((n) => `/media/Faith_and_Flowers/${n}.avif`);
+
+const fruitfulWomanPhotos = [
+  "IMG_0065",
+  "IMG_0068",
+  "IMG_0075",
+  "IMG_0080",
+  "IMG_0088",
+  "IMG_0091",
+  "IMG_0105",
+  "IMG_0108",
+  "IMG_0113",
+  "IMG_0118",
+  "IMG_0119",
+  "IMG_0126",
+  "IMG_0128",
+  "IMG_0130",
+  "IMG_0134",
+  "IMG_0139",
+  "IMG_0151",
+  "IMG_0155",
+  "IMG_0164",
+  "IMG_0166",
+  "IMG_0167",
+  "IMG_0169",
+  "IMG_0173",
+  "IMG_0177",
+  "IMG_0181",
+  "IMG_0204",
+  "IMG_0209",
+  "IMG_0218",
+  "IMG_0239",
+  "IMG_0244",
+  "IMG_0246",
+  "IMG_0251",
+  "IMG_0261",
+  "IMG_0269",
+  "IMG_0272",
+  "IMG_0275",
+  "IMG_0292",
+  "IMG_0304",
+  "IMG_0313",
+  "IMG_0315",
+  "IMG_0317",
+  "IMG_0322",
+].map((n) => `/media/Faith_and_Flowers_II/${n}.avif`);
 
 const mothersDayPhotos = [
   "KCS_4982",
@@ -164,7 +209,7 @@ const mothersDayPhotos = [
   "KCS_5158",
   "KCS_5160",
   "KCS_5162",
-].map((n) => `/media/mothers_day_she_is_seen/${n}.jpg`);
+].map((n) => `/media/mothers_day_she_is_seen/${n}.avif`);
 
 // The launch ran across three days; these are the two that were photographed.
 // Kept as separate lists so the running order stays obvious, then joined in
@@ -187,7 +232,7 @@ const menWhoStandDay1Photos = [
   "KCS_2970",
   "KCS_2975",
   "KCS_2979",
-].map((n) => `/media/a_man_who_stands/day1/${n}.jpg`);
+].map((n) => `/media/a_man_who_stands/day1/${n}.avif`);
 
 const menWhoStandDay2Photos = [
   "KCS_3017",
@@ -212,7 +257,7 @@ const menWhoStandDay2Photos = [
   "KCS_3244",
   "KCS_3249",
   "KCS_3251",
-].map((n) => `/media/a_man_who_stands/day2/${n}.jpg`);
+].map((n) => `/media/a_man_who_stands/day2/${n}.avif`);
 
 const menWhoStandPhotos = [
   ...menWhoStandDay1Photos,
@@ -229,14 +274,14 @@ const RAW_EVENTS: ACWEvent[] = [
     theme: "God's grace in every season",
     venue: "The Church of Jesus Christ of Latter-day Saints.",
     location: "Freetown, Sierra Leone",
-    cover: "/media/ACW_launch/KCS_3486.jpg",
+    cover: "/media/ACW_launch/KCS_3486.avif",
     blurb:
       "The room where it all began. Our official launch and summit, gathered under one theme: healing is possible, purpose is still alive, and no season is wasted in the hands of God. A day of worship, reflection, teaching, and the quiet unveiling of A Certain Woman: restoring hearts, reclaiming crowns, raising women who are healed, whole, and ready to serve.",
     photos: launchPhotos,
     videos: [
       {
         src: "/media/ACW_launch/VIDEO-2026-08-08-19-15-58.mp4",
-        poster: "/media/ACW_launch/KCS_3444.jpg",
+        poster: "/media/ACW_launch/KCS_3444.avif",
         title: "Healed & Held · Recap",
       },
     ],
@@ -253,14 +298,14 @@ const RAW_EVENTS: ACWEvent[] = [
     tags: ["Edition I"],
     venue: "The Country Lodge Hotel",
     location: "Freetown, Sierra Leone",
-    cover: "/media/Crown_Table/KCS_2120.jpg",
+    cover: "/media/Crown_Table/KCS_2120.avif",
     blurb:
       "One of our signature fellowship experiences. An intimate table where women gather to share, to heal, and to be reminded that they are daughters of worth, dignity, and divine assignment. Conversations, mentorship, prayer, sisterhood; burdens gently laid down, crowns spiritually lifted, women empowered to rise with confidence, wisdom, and grace.",
     photos: crownTablePhotos,
     videos: [
       {
         src: "/media/Crown_Table/Spotlight_breakfast_series.mp4",
-        poster: "/media/Crown_Table/KCS_2030.jpg",
+        poster: "/media/Crown_Table/KCS_2030.avif",
         title: "Spotlight Breakfast Series",
       },
     ],
@@ -277,14 +322,14 @@ const RAW_EVENTS: ACWEvent[] = [
     tags: ["Edition I"],
     venue: "The Lead",
     location: "Freetown, Sierra Leone",
-    cover: "/media/Faith_and_Flowers/KCS_9594.jpg",
+    cover: "/media/Faith_and_Flowers/KCS_9594.avif",
     blurb:
       "A refreshing, beautifully curated experience that gathers spiritual reflection, creativity, and emotional renewal at one table. Through faith conversations, prayer, floral moments, and intentional fellowship, a quiet invitation to pause, breathe, bloom, and return to yourself. Just like flowers bloom in their appointed season, healing, growth, and beauty are still possible through God's grace.",
     photos: faithFlowersPhotos,
     videos: [
       {
         src: "/media/Faith_and_Flowers/VIDEO-2026-05-06-13-53-18.mp4",
-        poster: "/media/Faith_and_Flowers/KCS_9573.jpg",
+        poster: "/media/Faith_and_Flowers/KCS_9573.avif",
         title: "Faith & Flowers · Recap",
       },
     ],
@@ -301,14 +346,14 @@ const RAW_EVENTS: ACWEvent[] = [
     tags: ["Outreach"],
     venue: "Susan's Bay",
     location: "Freetown, Sierra Leone",
-    cover: "/media/mothers_day_she_is_seen/KCS_5067.jpg",
+    cover: "/media/mothers_day_she_is_seen/KCS_5067.avif",
     blurb:
       "A Mother's Day held in the heart of Susan's Bay, for the mothers who give quietly and are too rarely seen. A morning of honor, encouragement, and care, carrying dignity to women who pour out for their children and communities every day. Because she is seen, she is valued, and she is loved.",
     photos: mothersDayPhotos,
     videos: [
       {
         src: "/media/mothers_day_she_is_seen/VIDEO-2026-05-21-10-21-26.mp4",
-        poster: "/media/mothers_day_she_is_seen/KCS_4989.jpg",
+        poster: "/media/mothers_day_she_is_seen/KCS_4989.avif",
         title: "She is Seen · Recap",
       },
     ],
@@ -325,7 +370,7 @@ const RAW_EVENTS: ACWEvent[] = [
     theme: "Restoring strength. Redefining manhood. Building legacy.",
     tags: ["Launch"],
     location: "Freetown, Sierra Leone",
-    cover: "/media/a_man_who_stands/day1/KCS_2907.jpg",
+    cover: "/media/a_man_who_stands/day1/KCS_2907.avif",
     blurb:
       "A three-day celebration marking the launch of Men Who Stand, anchored in one verse: “Be on your guard; stand firm in the faith; be courageous; be strong” (1 Corinthians 16:13). Three days for men who are willing to heal, to be present, and to build something different. Honesty, faith, and the quiet work of becoming a man of character, legacy, and purpose.",
     photos: menWhoStandPhotos,
@@ -334,17 +379,17 @@ const RAW_EVENTS: ACWEvent[] = [
         src: "/media/a_man_who_stands/VIDEO-2026-06-17-19-31-46.mp4",
         // Distinct frames per clip: without a poster all three fell back to
         // the event cover, so the film row read as the same image three times.
-        poster: "/media/a_man_who_stands/day2/KCS_3104.jpg",
+        poster: "/media/a_man_who_stands/day2/KCS_3104.avif",
         title: "Men Who Stand · The Podcast — Ep. 1",
       },
       {
         src: "/media/a_man_who_stands/VIDEO-2026-06-19-19-10-54.mp4",
-        poster: "/media/a_man_who_stands/day1/KCS_2732.jpg",
+        poster: "/media/a_man_who_stands/day1/KCS_2732.avif",
         title: "Men Who Stand · The Podcast — Ep. 2",
       },
       {
         src: "/media/a_man_who_stands/VIDEO-2026-06-24-16-35-47.mp4",
-        poster: "/media/a_man_who_stands/day2/KCS_3235.jpg",
+        poster: "/media/a_man_who_stands/day2/KCS_3235.avif",
         title: "Men Who Stand · Recap",
       },
     ],
@@ -360,10 +405,17 @@ const RAW_EVENTS: ACWEvent[] = [
     theme: "A celebration of abundance, grace & growth",
     tags: ["Edition II"],
     location: "Freetown, Sierra Leone",
-    cover: "/media/Faith_and_Flowers_II/the-fruitful-woman-banner.jpg",
+    cover: "/media/Faith_and_Flowers_II/IMG_0322.avif",
     blurb:
-      "Faith & Flowers returns for its second edition with The Fruitful Woman, an intimate faith, feelings and fashion experience exploring what it means to become rooted, whole, and fruitful. Meaningful conversations, reflection, connection, beautiful food, music, and thoughtfully curated moments for women to pause, breathe, and grow. Come dressed in the Fruitful Garden palette: florals, fruits, leaves, rich earth tones, and elegant expressions of colour, because “those that be planted in the house of the Lord shall flourish in the courts of our God” (Psalm 92:13). Limited seating; ticket details and featured conversations coming soon.",
-    photos: [],
+      "Faith & Flowers returned for its second edition with The Fruitful Woman, an intimate faith, feelings and fashion experience exploring what it means to become rooted, whole, and fruitful. Women came dressed in the colours of a garden and gathered around tables of flowers, fruit, and candlelight. There was honest conversation, worship, and prayer, with small flames held close and long embraces across the room. A morning to pause, breathe, and grow, because “those that be planted in the house of the Lord shall flourish in the courts of our God” (Psalm 92:13).",
+    photos: fruitfulWomanPhotos,
+    videos: [
+      {
+        src: "/media/Faith_and_Flowers_II/faith_and_flowers_40s.mp4",
+        poster: "/media/Faith_and_Flowers_II/IMG_0075.avif",
+        title: "The Fruitful Woman · Recap",
+      },
+    ],
     speakers: [],
     program: [],
   },

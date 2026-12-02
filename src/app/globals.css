@@ -755,8 +755,20 @@
    and geometry follow .taste-skill's "type-only statement" direction. */
 
 @layer components {
-  .acw-bh-wrap {
-    @apply mx-auto w-full max-w-320;
+  /* Twelve columns on a wide screen. Phones and upright tablets get one, so
+     the films stay large. */
+  .acw-bh-grid {
+    @apply mx-auto grid w-full max-w-320 gap-12 lg:grid-cols-12 lg:gap-x-6;
+  }
+  /* Two lines at most on every screen. */
+  main:has(.acw-bh-hero) .acw-page-h2 {
+    font-size: clamp(30px, 10vw, 44px);
+    text-wrap: balance;
+  }
+  @media (min-width: 768px) {
+    main:has(.acw-bh-hero) .acw-page-h2 {
+      font-size: clamp(52px, 5vw, 72px);
+    }
   }
   .acw-bh-seat {
     @apply opacity-25 transition-opacity duration-300;
@@ -770,9 +782,7 @@
   main:has(.acw-bh-hero) [id] {
     @apply scroll-mt-20;
   }
-  .acw-bh-intro figcaption,
-  .acw-bh-diptych figcaption,
-  .acw-bh-journey figcaption {
+  .acw-bh-intro figcaption {
     @apply mt-3 text-[14px] leading-snug text-muted-foreground;
   }
 
@@ -866,21 +876,99 @@
     animation: none;
   }
 
+  /* ── Films: the picture does the talking ── */
+  .acw-bh-film {
+    @apply min-w-0;
+  }
+  /* Edge to edge on a phone, where a margin only makes the picture smaller. */
+  .acw-bh-film-frame {
+    @apply relative -mx-5 aspect-[7/4] overflow-hidden md:mx-0;
+  }
+  .acw-bh-film-frame video {
+    @apply absolute inset-0 size-full outline-none;
+  }
+  .acw-bh-film-frame:has(video:focus-visible) {
+    @apply outline-2 -outline-offset-2 outline-gold;
+  }
+  .acw-bh-film-cover {
+    @apply absolute inset-0 block cursor-pointer bg-cream-3 outline-none transition-opacity duration-200 ease-out focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-gold;
+  }
+  .acw-bh-film-cover img {
+    @apply object-cover object-[50%_0];
+  }
+  .acw-bh-film-frame[data-started] {
+    @apply bg-forest;
+  }
+  .acw-bh-film-frame[data-started] .acw-bh-film-cover {
+    @apply pointer-events-none opacity-0;
+  }
+  /* The ring of twenty seats is the play button. It turns by one seat under
+     the pointer. */
+  .acw-bh-film-play {
+    @apply absolute bottom-5 left-5 grid size-18 place-items-center rounded-full bg-cream-1 text-forest transition-transform duration-150 ease-out md:bottom-8 md:left-8 md:size-24;
+  }
+  .acw-bh-film-play > * {
+    @apply col-start-1 row-start-1;
+  }
+  .acw-bh-film-play > :first-child {
+    @apply size-full text-gold;
+    transition: transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .acw-bh-film-play > :last-child {
+    @apply size-8 md:size-10;
+  }
+  .acw-bh-film-cover:active .acw-bh-film-play {
+    @apply scale-[0.95];
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .acw-bh-film-cover:hover .acw-bh-film-play > :first-child {
+      transform: rotate(18deg);
+    }
+  }
+  .acw-bh-film figcaption {
+    @apply mt-5 font-display text-[22px] leading-tight text-forest md:mt-6 md:text-[26px];
+  }
+  .acw-bh-film-error {
+    @apply mt-3 text-[16px] font-semibold empty:hidden;
+  }
+
+  /* ── The founder's film: title in the margin, picture in the space ── */
+  .acw-bh-heart {
+    @apply bg-cream-1 px-5 pt-20 pb-24 md:px-12 md:pt-32 md:pb-44;
+  }
+  .acw-bh-film--aside {
+    @apply mx-auto max-w-320 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-6;
+  }
+  .acw-bh-film--aside .acw-bh-film-frame {
+    @apply lg:col-span-9 lg:col-start-4 lg:row-start-1;
+  }
+  .acw-bh-film--aside figcaption {
+    @apply lg:col-span-3 lg:row-start-1 lg:mt-0 lg:pr-6;
+  }
+  .acw-bh-film--aside .acw-bh-film-error {
+    @apply lg:col-span-9 lg:col-start-4;
+  }
+
   /* ── What it is ── */
   .acw-bh-intro {
-    @apply bg-cream-1 px-5 py-28 md:px-12 md:py-40;
-  }
-  .acw-bh-intro-grid {
-    @apply mx-auto grid max-w-320 grid-cols-1 gap-10 md:grid-cols-12 md:gap-x-6 md:gap-y-20;
-  }
-  .acw-bh-intro-title {
-    @apply md:col-span-6 md:row-start-1;
-  }
-  .acw-bh-intro-copy {
-    @apply flex max-w-[44ch] flex-col gap-5 text-[18px] leading-[1.6] text-ink md:col-span-5 md:row-start-2 md:self-end;
+    @apply bg-cream-1 px-5 pb-28 md:px-12 md:pb-48;
   }
   .acw-bh-intro-photo {
-    @apply md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1;
+    @apply order-2 lg:order-none lg:col-span-5;
+  }
+  .acw-bh-intro-copy {
+    @apply lg:col-span-5 lg:col-start-7 lg:self-center;
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .acw-bh-intro .acw-bh-grid {
+      @apply grid-cols-2 items-center gap-10;
+    }
+    .acw-bh-intro-photo {
+      @apply order-none;
+    }
+  }
+  .acw-bh-intro-copy p {
+    @apply mt-7 max-w-[30ch] text-[20px] leading-[1.5] text-ink text-pretty;
   }
   /* A photograph framed, slightly taller than its frame so it can move
      inside it (see data-bh-parallax in ./becoming-her/motion.tsx). */
@@ -902,7 +990,7 @@
     @apply mx-auto grid min-h-[64svh] gap-10 max-w-320 grid-rows-[auto_1fr_auto] md:min-h-[76svh] md:grid-cols-12;
   }
   .acw-bh-field-note {
-    @apply max-w-[34ch] text-[18px] leading-[1.6] text-cream-1/85 md:col-span-4 md:col-start-9;
+    @apply max-w-[34ch] text-[18px] leading-[1.6] text-cream-1/85 md:col-span-4 md:col-start-9 md:text-[20px];
   }
   .acw-bh-field-phrase {
     @apply row-start-3 font-display leading-[0.92] tracking-[-0.02em] md:col-span-12;
@@ -919,75 +1007,72 @@
     @apply inline-block;
   }
 
-  /* ── Six themes as large rows ── */
+  /* ── Six conversations: the names are enough ── */
   .acw-bh-themes {
-    @apply bg-cream-1 px-5 py-28 md:px-12 md:py-40;
+    @apply bg-cream-1 px-5 py-28 md:px-12 md:py-48;
   }
-  /* The heading column stays put while the six themes scroll past it. */
-  .acw-bh-themes-grid {
-    @apply grid gap-14 lg:grid-cols-12 lg:gap-x-6;
+  .acw-bh-themes-title {
+    @apply lg:col-span-12 lg:mb-12;
   }
-  .acw-bh-themes-side {
-    @apply lg:sticky lg:top-32 lg:col-span-5 lg:self-start;
-  }
-  .acw-bh-themes-side .acw-page-h2 {
-    @apply lg:text-[clamp(40px,4.1vw,62px)];
+  .acw-bh-themes-film {
+    @apply lg:col-span-6;
   }
   .acw-bh-theme-list {
-    @apply flex flex-col gap-12 md:gap-16 lg:col-span-6 lg:col-start-7 lg:gap-20 lg:py-[12svh];
-  }
-  .acw-bh-theme-list li {
-    @apply flex flex-col gap-3;
-  }
-  .acw-bh-theme-list.is-focusing li {
-    @apply opacity-30 transition-opacity duration-500 ease-out;
-  }
-  .acw-bh-theme-list.is-focusing li.is-on {
-    @apply opacity-100;
-  }
-  .acw-bh-theme-title {
-    @apply font-display text-forest leading-[1.05] tracking-[-0.015em];
-    font-size: clamp(30px, 3.6vw, 56px);
-  }
-  .acw-bh-theme-body {
-    @apply max-w-[38ch] text-[17px] leading-[1.55] text-ink-2;
-  }
-  .acw-bh-project {
-    @apply mt-10 max-w-[36ch] font-display text-ink leading-[1.35] md:mt-14;
-    font-size: clamp(20px, 1.8vw, 26px);
-  }
-  .acw-bh-project em {
-    @apply italic text-gold;
+    @apply flex flex-col gap-4 font-display text-forest leading-[1.15] tracking-[-0.01em] lg:col-span-5 lg:col-start-8 lg:justify-between lg:gap-0 lg:pb-12;
+    font-size: clamp(26px, 2.5vw, 36px);
   }
 
-  /* ── Two photographs at different sizes ── */
-  .acw-bh-diptych {
-    @apply grid grid-cols-1 gap-8 bg-cream-1 px-5 pb-28 md:grid-cols-[1.9fr_1fr] md:items-end md:gap-6 md:px-12 md:pb-40;
+  /* ── One photograph, edge to edge ── */
+  .acw-bh-wide .acw-bh-frame {
+    @apply aspect-[4/5] md:aspect-[2/1];
+  }
+  .acw-bh-wide img {
+    @apply object-[56%_30%];
   }
 
+  /* ── The team: the page's one centred moment ── */
+  .acw-bh-team {
+    @apply bg-forest px-5 py-24 text-center text-cream-1 md:px-12 md:py-40;
+  }
+  .acw-bh-team .acw-page-h2 {
+    @apply text-cream-1;
+  }
+  .acw-bh-team .acw-page-h2 em {
+    @apply text-gold-2;
+  }
+  .acw-bh-team p:not(.acw-bh-film-error) {
+    @apply mx-auto mt-5 max-w-[30ch] text-[18px] leading-[1.5] text-cream-1/85 md:max-w-none md:text-[20px];
+  }
+  .acw-bh-team-film {
+    @apply mx-auto mt-12 max-w-240 md:mt-20;
+  }
+  /* The still is wider than the film so nobody in the line-up is cut off. The
+     strip below it is the section's own green. */
+  .acw-bh-team .acw-bh-film-cover {
+    @apply bg-forest;
+  }
+  .acw-bh-team .acw-bh-film-cover img {
+    @apply object-contain;
+  }
+  .acw-bh-team .acw-bh-film-play {
+    @apply bottom-0 left-1/2 -ml-9 md:bottom-2 md:-ml-12;
+  }
 
   /* ── The journey: a dated slip that knows today's date ── */
   .acw-bh-journey {
-    @apply bg-cream-2 px-5 py-28 md:px-12 md:py-40;
-  }
-  .acw-bh-journey-grid {
-    @apply mx-auto grid max-w-320 grid-cols-1 gap-14 md:grid-cols-12 md:gap-x-6;
+    @apply bg-cream-2 px-5 py-28 md:px-12 md:py-44;
   }
   .acw-bh-journey-copy {
-    @apply md:col-span-6;
+    @apply lg:col-span-5;
   }
-  .acw-bh-journey-grid > div:last-child {
-    @apply md:col-span-5 md:col-start-8;
+  .acw-bh-journey-slip {
+    @apply min-w-0 lg:col-span-5 lg:col-start-8;
   }
   .acw-bh-journey-now {
-    @apply mt-6 max-w-[30ch] text-ink-2 leading-[1.4] text-balance;
-    font-size: clamp(19px, 1.5vw, 22px);
-  }
-  .acw-bh-journey-photo {
-    @apply mt-14 hidden md:block;
+    @apply mt-7 max-w-[24ch] text-[20px] leading-[1.45] text-ink;
   }
   .acw-bh-slip {
-    @apply mx-auto max-w-[480px] bg-cream-1 px-6 pt-8 pb-10 text-[16px] text-ink tabular-nums md:px-8;
+    @apply mx-auto max-w-[480px] bg-cream-1 px-5 pt-8 md:max-lg:mx-0 pb-10 text-[16px] text-ink tabular-nums md:px-8;
     /* Torn, zigzag bottom edge, like a printed itinerary. */
     mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
   }
@@ -1016,13 +1101,13 @@
     animation: acw-bh-breathe-ring 2.8s ease-out infinite;
   }
   .acw-bh-slip-label {
-    @apply flex items-baseline gap-2;
+    @apply flex items-baseline gap-2 min-[375px]:whitespace-nowrap;
   }
   .acw-bh-slip-label em {
     @apply rounded-full bg-forest px-2 py-0.5 text-[13px] not-italic text-cream-1;
   }
   .acw-bh-slip-dots {
-    @apply min-w-4 flex-1 -translate-y-1 border-b-2 border-dotted border-ink/25;
+    @apply min-w-2 flex-1 -translate-y-1 border-b-2 border-dotted border-ink/25;
   }
   .acw-bh-slip time {
     @apply whitespace-nowrap;
@@ -1031,56 +1116,71 @@
     @apply mt-7 flex items-center justify-between gap-4 bg-forest px-4 py-3 text-cream-1;
   }
 
-  /* ── Questions: large questions, answers beside, nothing folded ── */
+  /* ── Families: one film, and answers that open on request ── */
   .acw-bh-faq {
-    @apply bg-cream-1 px-5 py-28 md:px-12 md:py-40;
+    @apply bg-cream-1 px-5 py-28 md:px-12 md:py-48;
   }
-  .acw-bh-faq-heading,
-  .acw-bh-faq-row dt {
-    @apply font-display leading-[1.12];
-    font-size: clamp(24px, 2.6vw, 40px);
+  .acw-bh-faq-film {
+    @apply lg:sticky lg:top-32 lg:col-span-6 lg:self-start;
   }
-  .acw-bh-faq-heading {
-    @apply text-muted-foreground;
+  .acw-bh-faq-list {
+    @apply lg:col-span-5 lg:col-start-8;
   }
-  .acw-bh-faq-table {
-    @apply mt-14 flex flex-col gap-14 md:mt-20 md:gap-20;
+  .acw-bh-faq-list summary {
+    @apply flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-3 font-display text-[23px] leading-tight text-forest outline-none focus-visible:outline-2 focus-visible:outline-gold md:text-[28px];
   }
-  .acw-bh-faq-row {
-    @apply grid gap-3 md:grid-cols-12 md:gap-x-6;
+  .acw-bh-faq-list summary::-webkit-details-marker {
+    display: none;
   }
-  .acw-bh-faq-row dt {
-    @apply text-forest md:col-span-6;
+  .acw-bh-faq-list summary svg {
+    @apply size-5 flex-none fill-none stroke-gold transition-transform duration-200 ease-out;
+    stroke-width: 2;
   }
-  .acw-bh-faq-row dd {
-    @apply max-w-[42ch] text-[17px] leading-[1.6] text-ink-2 md:col-span-5 md:col-start-8 md:pt-2;
+  .acw-bh-faq-list details[open] summary svg {
+    @apply rotate-45;
+  }
+  .acw-bh-faq-list details p {
+    @apply max-w-[40ch] pb-6 text-[17px] leading-[1.6] text-ink-2;
+  }
+  /* Opens smoothly where the browser can; elsewhere it simply opens. */
+  @supports (interpolate-size: allow-keywords) {
+    .acw-bh-faq-list {
+      interpolate-size: allow-keywords;
+    }
+    .acw-bh-faq-list details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 240ms cubic-bezier(0.23, 1, 0.32, 1),
+        content-visibility 240ms allow-discrete;
+    }
+    .acw-bh-faq-list details[open]::details-content {
+      block-size: auto;
+    }
   }
 
   /* ── Apply: the page inverts ── */
   .acw-bh-apply {
-    @apply bg-forest px-4 py-24 text-cream-1 md:px-12 md:py-36;
-  }
-  .acw-bh-apply-grid {
-    @apply mx-auto grid max-w-320 grid-cols-1 gap-12 md:grid-cols-12 md:gap-x-6;
+    @apply bg-forest px-5 py-24 text-cream-1 md:px-12 md:py-40;
   }
   .acw-bh-apply-copy {
-    @apply px-1 md:col-span-5;
+    @apply lg:col-span-5 lg:self-center;
   }
   .acw-bh-apply-copy h2 {
     @apply font-display leading-[0.95] tracking-[-0.02em];
-    font-size: clamp(48px, 6.4vw, 104px);
+    font-size: clamp(56px, 6.4vw, 104px);
   }
   .acw-bh-apply-copy h2 em {
     @apply italic text-gold-2;
   }
   .acw-bh-apply-copy p {
-    @apply mt-6 max-w-[30ch] text-[18px] leading-[1.6] text-cream-1/85;
-  }
-  .acw-bh-apply-grid > :last-child {
-    @apply md:col-span-6 md:col-start-7;
+    @apply mt-6 max-w-[26ch] text-[20px] leading-[1.5] text-cream-1/85;
   }
   .acw-bh-guide-action {
-    @apply mt-8 flex;
+    @apply mt-9 flex;
+  }
+  .acw-bh-guide-action [data-slot="button"] {
+    @apply w-full md:w-auto;
   }
   .acw-bh-apply .acw-bh-closed {
     @apply border-cream-1/40 text-cream-1;
@@ -1088,23 +1188,11 @@
   .acw-bh-guide-opens {
     @apply max-w-[34ch] font-display text-[22px] italic leading-snug text-gold-2;
   }
-  .acw-bh-guide {
-    @apply rounded-md bg-cream-1 px-6 py-8 text-ink md:px-10 md:py-10;
+  .acw-bh-apply-film {
+    @apply mt-6 lg:col-span-6 lg:col-start-7 lg:mt-0;
   }
-  .acw-bh-guide a {
-    @apply text-forest underline decoration-gold/60 underline-offset-4;
-  }
-  .acw-bh-guide-steps {
-    @apply flex flex-col gap-7;
-  }
-  .acw-bh-guide-steps h3 {
-    @apply font-display text-[24px] leading-tight text-forest;
-  }
-  .acw-bh-guide-steps p {
-    @apply mt-1.5 text-[16px] leading-[1.6] text-ink-2;
-  }
-  .acw-bh-guide-ready {
-    @apply mt-10 text-[16px] font-semibold text-ink;
+  .acw-bh-apply-film figcaption {
+    @apply text-cream-1;
   }
 
   /* The form panel */

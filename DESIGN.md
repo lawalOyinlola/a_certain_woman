@@ -217,7 +217,7 @@ Everything infinite is disabled under `prefers-reduced-motion`, and
 ## 7. Imagery
 
 - Always served via `next/image` from `/public/media/*`, one folder per event.
-- Committed at **2560px on the long edge, quality 85**. Camera originals are
+- Committed as **AVIF, at most 2560px on the long edge, quality 85, 4:4:4**. Camera originals are
   6000×4000 and far past anything the site serves; the difference is invisible
   at display size and enormous on the wire.
 - Order is shuffled in two places, both through `src/lib/shuffle.ts` and both

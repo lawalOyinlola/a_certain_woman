@@ -13,7 +13,7 @@ import { useIsomorphicLayoutEffect } from "@/hooks/use-gsap-reveal";
  * - The belief field pins on wider screens while its words light up and the
  *   phrase rises into place.
  * - Photographs move inside their frames (parallax).
- * - The six themes come into focus one at a time.
+ * - Films open from a smaller frame as they arrive.
  * - The journey slip prints in from the top.
  *
  * Every effect is transform, opacity or clip-path, and none runs when the
@@ -135,19 +135,24 @@ export function BecomingHerMotion() {
             );
           });
 
-        /* Themes: the one in the middle of the screen is in focus */
-        const list = document.querySelector(".acw-bh-theme-list");
-        if (list) {
-          list.classList.add("is-focusing");
-          list.querySelectorAll("li").forEach((li) => {
-            ScrollTrigger.create({
-              trigger: li,
-              start: "top 62%",
-              end: "bottom 38%",
-              toggleClass: { targets: li, className: "is-on" },
-            });
-          });
-        }
+        /* Films open up as they arrive, and are fully open well before the
+           middle of the screen. */
+        document.querySelectorAll<HTMLElement>("[data-bh-open]").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { clipPath: wide ? "inset(9% 9% 9% 9%)" : "inset(5% 5% 5% 5%)" },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 95%",
+                end: "top 45%",
+                scrub: 0.4,
+              },
+            },
+          );
+        });
 
         /* Journey slip prints in */
         const slip = document.querySelector(".acw-bh-slip");
@@ -167,12 +172,6 @@ export function BecomingHerMotion() {
               0.25,
             );
         }
-
-        return () => {
-          document
-            .querySelector(".acw-bh-theme-list")
-            ?.classList.remove("is-focusing");
-        };
       },
     );
 
