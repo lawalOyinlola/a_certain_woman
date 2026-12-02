@@ -8,7 +8,7 @@ import { ArrowRight } from "@/components/site/icons";
 import { Button } from "@/components/ui/button";
 import { useGsapReveal } from "@/hooks/use-gsap-reveal";
 
-const COVER_IMAGE = "/media/a_man_who_stands/pdf/a_man_who_stand_cover.jpg";
+const COVER_IMAGE = "/media/a_man_who_stands/pdf/a_man_who_stand_cover.avif";
 
 export function MenWhoStand({
   withLabel = true,

@@ -207,7 +207,7 @@ export default function BecomingHerPage() {
             </div>
             <div data-reveal className="acw-bh-intro-photo">
               <Photo
-                src="/media/ACW_launch/KCS_3535.jpg"
+                src="/media/ACW_launch/KCS_3535.avif"
                 alt="Two girls in purple A Certain Woman T-shirts sit at a table set with white flowers; the younger one hugs a blue plush toy and looks off to the side."
                 caption={CAPTIONS.launch}
                 ratio="aspect-[4/5]"
@@ -272,7 +272,7 @@ export default function BecomingHerPage() {
         >
           <Photo
             className="acw-bh-diptych-wide"
-            src="/media/Crown_Table/KCS_2289.jpg"
+            src="/media/Crown_Table/KCS_2289.avif"
             alt="A smiling girl holding a single rose stands between three women in bright prints in front of a floral backdrop."
             caption={CAPTIONS.crownTable}
             ratio="aspect-[4/3]"
@@ -281,7 +281,7 @@ export default function BecomingHerPage() {
           />
           <Photo
             className="acw-bh-diptych-tall"
-            src="/media/ACW_launch/KCS_3661.jpg"
+            src="/media/ACW_launch/KCS_3661.avif"
             alt="A woman in a purple A Certain Woman cap and T-shirt sits with her arm around a little girl in a pink sun hat."
             caption={CAPTIONS.launch}
             ratio="aspect-[2/3]"
@@ -307,7 +307,7 @@ export default function BecomingHerPage() {
               />
               <Photo
                 className="acw-bh-journey-photo"
-                src="/media/Faith_and_Flowers/KCS_9842.jpg"
+                src="/media/Faith_and_Flowers/KCS_9842.avif"
                 alt="Six women in dresses and colourful prints stand side by side, smiling, in front of a wall of pink and white flowers."
                 caption={CAPTIONS.faithFlowers}
                 ratio="aspect-[3/2]"
